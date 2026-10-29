@@ -39,6 +39,15 @@ in
     };
     mimic.enable = true;
   };
+  # https://wiki.nixos.org/wiki/Btrfs
+  fileSystems = {
+    "/".options = [ "compress=zstd" ];
+    "/home".options = [ "compress=zstd" ];
+    "/nix".options = [
+      "compress=zstd"
+      "noatime"
+    ];
+  };
   # https://wiki.nixos.org/wiki/NTFS
   fileSystems."/mnt/c" = {
     device = "/dev/disk/by-uuid/72673191CB18A4F2";
@@ -125,4 +134,6 @@ in
     enable = true;
     configFile = ./config/Caddyfile;
   };
+  # https://github.com/nab138/iloader
+  services.usbmuxd.enable = true;
 }

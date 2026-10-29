@@ -1,6 +1,8 @@
 { pkgs, ... }: {
   imports = [ ./starship.nix ];
 
+  home.shell.enableBashIntegration = true;
+
   programs.bash = {
     enable = true;
     historyControl = [
@@ -10,9 +12,7 @@
       MCFLY_PATH = "${pkgs.mcfly}/bin/mcfly";
     };
     initExtra = ''
-      export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
-      export GTK_RC_FILES="$XDG_CONFIG_HOME/gtk-1.0/gtkrc"
-      export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
+      export PATH="$HOME/.pixi/bin:$PATH"
 
       export GOPATH="$XDG_DATA_HOME/go"
       export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
@@ -32,8 +32,5 @@
       export SQLITE_HISTORY="$XDG_STATE_HOME/sqlite_history"
     '';
   };
-  programs.mcfly = {
-    enable = true;
-    enableBashIntegration = true;
-  };
+  programs.mcfly.enable = true;
 }

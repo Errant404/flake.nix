@@ -1,6 +1,6 @@
 # https://github.com/daeuniverse/dae/blob/main/example.dae
 global {
-    lan_interface: tailscale0,docker0
+    lan_interface: tailscale0,docker0,br-*
     wan_interface: auto
     auto_config_kernel_parameter: true
 }

@@ -12,10 +12,11 @@
     flameshot
     # Audio
     amberol
-    gapless
     recordbox
     # Video
     vlc
+    # Develop
+    unstable.android-tools
   ];
 
   services.desktopManager.plasma6.enable = true;

@@ -13,6 +13,10 @@
       "${XDG_BIN_HOME}"
     ];
 
+    CUDA_CACHE_PATH = "${XDG_CACHE_HOME}/nv";
+    GTK_RC_FILES = "${XDG_CONFIG_HOME}/gtk-1.0/gtkrc";
+    GTK2_RC_FILES = "${XDG_CONFIG_HOME}/gtk-2.0/gtkrc";
+
     QT_IM_MODULES = "wayland;fcitx";
     QT_IM_MODULE = "fcitx";
     XMODIFIERS = "@im=fcitx";

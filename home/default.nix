@@ -34,6 +34,7 @@
   home.packages = with pkgs; [
     telegram-desktop
     ookla-speedtest
+    iloader
     llm-agents.omp
     llm-agents.chatgpt
     llm-agents.dsh
@@ -84,7 +85,13 @@
   programs.tmux = {
     enable = true;
     mouse = true;
+    extraConfig = ''
+      set -s extended-keys on
+      set -s extended-keys-format csi-u
+    '';
   };
+
+  programs.zellij.enable = true;
 
   programs.gh.enable = true;
 

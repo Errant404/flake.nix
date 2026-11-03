@@ -27,6 +27,11 @@
 
   services.flatpak.enable = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";

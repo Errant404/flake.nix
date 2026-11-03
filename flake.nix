@@ -14,15 +14,8 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
     llm-agents.url = "github:numtide/llm-agents.nix";
-    iloader = {
-      url = "github:nab138/iloader";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
   outputs =
     {
@@ -53,7 +46,6 @@
               })
               (final: _: {
                 llm-agents = inputs.llm-agents.packages.${final.stdenv.hostPlatform.system};
-                iloader = inputs.iloader.packages.${final.stdenv.hostPlatform.system}.default;
               })
             ];
             home-manager.useGlobalPkgs = true;

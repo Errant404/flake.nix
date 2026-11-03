@@ -78,6 +78,8 @@ in
     ];
     depends = [ "/mnt/T7" ];
   };
+  # https://wiki.nixos.org/wiki/Swap
+  zramSwap.enable = true;
   # https://wiki.nixos.org/wiki/Fingerprint_scanner
   services.fprintd.enable = true;
   # https://github.com/NixOS/nixpkgs/issues/417965

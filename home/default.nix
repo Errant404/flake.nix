@@ -1,4 +1,9 @@
-{ pkgs, ... }: {
+{
+  config,
+  pkgs,
+  ...
+}:
+{
   home.username = "errant";
   home.homeDirectory = "/home/errant";
   home.stateVersion = "26.05";
@@ -18,14 +23,24 @@
       entries = [
         "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop"
         "${pkgs.bitwarden-desktop}/share/applications/bitwarden.desktop"
+        "${pkgs.flameshot}/share/applications/org.flameshot.Flameshot.desktop"
       ];
     };
     configFile = {
+      "pip/pip.conf".text = ''
+        [global]
+        index-url = https://mirrors.ustc.edu.cn/pypi/web/simple
+      '';
+      "pixi/config.toml".text = ''
+        [mirrors]
+        "https://conda.anaconda.org/conda-forge" = ["https://mirrors.ustc.edu.cn/anaconda/cloud/conda-forge"]
+      '';
       "distrobox/distrobox.conf".text = ''
         container_manager="podman"
       '';
     };
     dataFile = {
+      "fonts/windows".source = config.lib.file.mkOutOfStoreSymlink "/mnt/c/Windows/Fonts";
       "fcitx5/rime/default.custom.yaml".source = ./config/rime/default.custom.yaml;
       "fcitx5/rime/rime_ice.custom.yaml".source = ./config/rime/rime_ice.custom.yaml;
     };
@@ -34,7 +49,6 @@
   home.packages = with pkgs; [
     telegram-desktop
     ookla-speedtest
-    iloader
     llm-agents.omp
     llm-agents.chatgpt
     llm-agents.dsh
@@ -68,7 +82,20 @@
         Value = false;
         Status = "locked";
       };
+      "widget.gtk.global-menu.enabled" = {
+        Value = true;
+        Status = "locked";
+      };
+      "widget.gtk.global-menu.wayland.enabled" = {
+        Value = true;
+        Status = "locked";
+      };
     };
+  };
+
+  programs.chromium = {
+    enable = true;
+    package = pkgs.unstable.brave;
   };
 
   programs.vscode = {

@@ -17,6 +17,7 @@
     GTK_RC_FILES = "${XDG_CONFIG_HOME}/gtk-1.0/gtkrc";
     GTK2_RC_FILES = "${XDG_CONFIG_HOME}/gtk-2.0/gtkrc";
 
+    NIXOS_OZONE_WL = 1;
     QT_IM_MODULES = "wayland;fcitx";
     QT_IM_MODULE = "fcitx";
     XMODIFIERS = "@im=fcitx";
@@ -51,6 +52,7 @@
 
     nodejs
     pnpm
+    uv
     python3
   ];
 
@@ -92,9 +94,6 @@
       noto-fonts-cjk-sans-static
       noto-fonts-cjk-serif-static
       noto-fonts-color-emoji
-      vista-fonts
-      vista-fonts-chs
-      vista-fonts-cht
       nerd-fonts.jetbrains-mono
       nerd-fonts.caskaydia-mono
       nur.repos.xddxdd.plangothic-fonts

@@ -11,10 +11,6 @@
       extraProfile = ''
         STEAM_HOME="''${XDG_DATA_HOME:-$HOME/.local/share}/steam-home"
 
-        if [ -z "''${XAUTHORITY:-}" ] && [ -f "$HOME/.Xauthority" ]; then
-          export XAUTHORITY="$HOME/.Xauthority"
-        fi
-
         export HOME="$STEAM_HOME"
         export XDG_CONFIG_HOME="$HOME/.config"
         export XDG_CACHE_HOME="$HOME/.cache"

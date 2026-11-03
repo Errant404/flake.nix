@@ -12,6 +12,7 @@
       "com.github.tchx84.Flatseal"
       "com.qq.QQ"
       "com.tencent.WeChat"
+      "com.tencent.wemeet"
       "cn.feishu.Feishu"
       "org.zotero.Zotero"
       "com.termius.Termius"

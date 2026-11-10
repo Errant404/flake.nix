@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   ...
 }:
@@ -25,6 +26,7 @@
           <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
           <fontconfig>
             <include>/etc/fonts/fonts.conf</include>
+            <include>${config.environment.etc.fonts.source}/conf.d</include>
             <match target="font">
               <edit name="antialias" mode="assign">
                 <bool>true</bool>

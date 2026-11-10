@@ -95,12 +95,12 @@
 
   programs.chromium = {
     enable = true;
-    package = pkgs.unstable.brave;
+    package = pkgs.unstable.chromium;
   };
 
   programs.vscode = {
     enable = true;
-    package = pkgs.vscode;
+    package = pkgs.unstable.vscode;
     mutableExtensionsDir = true;
   };
 

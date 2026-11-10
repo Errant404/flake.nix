@@ -119,6 +119,7 @@ in
     processesInfo = true;
     configFile = "/etc/nixos/secrets/mihomo.yaml";
   };
+  systemd.services.mihomo.serviceConfig.RestrictAddressFamilies = lib.mkAfter [ "AF_NETLINK" ];
   services.hysteria = {
     enable = true;
     package = pkgs.unstable.hysteria;

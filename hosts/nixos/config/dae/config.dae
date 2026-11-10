@@ -15,16 +15,10 @@ node {
 # https://github.com/daeuniverse/dae/blob/main/docs/zh/configuration/dns.md
 dns {
     upstream {
-        alidns: 'udp://dns.alidns.com:53'
-        googledns: 'tcp+udp://dns.google:53'
-        tailscale: 'udp://100.100.100.100:53'
         mihomo: 'udp://127.0.0.1:1053'
     }
     routing {
         request {
-            qname(geosite:cn) -> alidns
-            qname(suffix:ts.net) -> tailscale
-            qname(suffix:lan) -> asis
             fallback: mihomo
         }
     }
@@ -51,17 +45,12 @@ routing {
         100.64.0.0/10,
         'fd7a:115c:a1e0::/48'
     ) -> must_direct            # 避免接管发往 MagicDNS 的查询
-    pname(tailscaled) -> direct # 接管节点的 DNS 查询，避免污染
     dip(
         198.18.0.0/16,
         'fdfe:dcba:9876::/64'
     ) -> proxy                  # 导入 fake-ip 至 mihomo
-    domain(
-        geosite:cn,
-        geosite:private,
-        geosite:tailscale
-    ) -> direct
-    dip(geoip:cn) -> direct
+    pname(tailscaled) -> direct # 接管节点的 DNS 查询，避免污染
+    domain(geosite:private) -> direct
     dip(geoip:private) -> direct
     fallback: proxy
 }

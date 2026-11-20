@@ -29,11 +29,15 @@
     configFile = {
       "pip/pip.conf".text = ''
         [global]
-        index-url = https://mirrors.ustc.edu.cn/pypi/web/simple
+        index-url = https://mirrors.pku.edu.cn/pypi/web/simple
       '';
       "pixi/config.toml".text = ''
+        [repodata-config]
+        disable-zstd = true
         [mirrors]
-        "https://conda.anaconda.org/conda-forge" = ["https://mirrors.ustc.edu.cn/anaconda/cloud/conda-forge"]
+        "https://conda.anaconda.org/conda-forge" = ["https://mirrors.pku.edu.cn/anaconda/cloud/conda-forge"]
+        [pypi-config]
+        index-url = "https://mirrors.pku.edu.cn/pypi/web/simple"
       '';
       "distrobox/distrobox.conf".text = ''
         container_manager="podman"
@@ -50,18 +54,35 @@
     telegram-desktop
     ookla-speedtest
     llm-agents.omp
-    llm-agents.chatgpt
     llm-agents.dsh
+    llm-agents.chatgpt
+    llm-agents.codex
+    llm-agents.codex-acp
+    llm-agents.claude-code
+    llm-agents.claude-agent-acp
+    llm-agents.antigravity-cli
+    llm-agents.paseo
+    llm-agents.paseo-desktop
     (pkgs.buildFHSEnv {
       name = "pixi";
       runScript = "pixi";
       targetPkgs = pkgs: with pkgs; [ pixi ];
     })
-    (pkgs.callPackage ../pkgs/moore-perf-system { })
+    # (pkgs.callPackage ../pkgs/moore-perf-system { })
   ];
 
   services.syncthing.enable = true;
   services.ssh-agent.enable = true;
+
+  systemd.user.services.dsh = {
+    Unit.Description = "DeepSeek Harness web daemon";
+    Service = {
+      ExecStart = "${pkgs.llm-agents.dsh}/bin/dsh web --no-open --trusted-host nixos.airplane-micro.ts.net --public-url https://nixos.airplane-micro.ts.net/dsh/";
+      WorkingDirectory = config.home.homeDirectory;
+      Restart = "always";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
 
   programs.git = {
     enable = true;

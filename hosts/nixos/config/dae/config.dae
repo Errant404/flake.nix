@@ -39,7 +39,8 @@ routing {
         mihomo,
         hysteria,
         mimic,
-        nexttrace
+        nexttrace,
+        qbittorrent
     ) -> must_direct
     dip(
         100.64.0.0/10,

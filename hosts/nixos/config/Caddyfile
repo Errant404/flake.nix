@@ -3,4 +3,8 @@ nixos.airplane-micro.ts.net {
     handle_path /dsh/* {
         reverse_proxy 127.0.0.1:3080
     }
+    redir /mihomo /mihomo/ 308
+    handle_path /mihomo/* {
+        reverse_proxy 127.0.0.1:9090
+    }
 }

@@ -99,16 +99,31 @@ in
 
   users.users."errant" = {
     isNormalUser = true;
+    linger = true;
     description = "Errant";
     extraGroups = [
       "networkmanager"
       "wheel"
+      "video"
     ];
   };
 
   services.dae = {
     enable = true;
-    package = pkgs.unstable.dae;
+    package =
+      (pkgs.unstable.dae.override {
+        buildGoModule = pkgs.unstable.buildGo127Module;
+      }).overrideAttrs
+        (
+          final: prev: {
+            version = "2.1.2";
+            src = prev.src.overrideAttrs {
+              tag = "v${final.version}";
+              hash = "sha256-lBooE12735YST7kQeG21IW+kHNluW0n6bsEwIALjo+w=";
+            };
+            vendorHash = "sha256-N2noQXRV9Vewie4PiWkjDeX6U2+kF1kQ9L10kZ5X/LI=";
+          }
+        );
     configFile = ./config/dae/config.dae;
   };
   services.mihomo = {
@@ -139,4 +154,23 @@ in
   };
   # https://github.com/nab138/iloader
   services.usbmuxd.enable = true;
+
+  # https://wiki.nixos.org/wiki/OBS_Studio
+  programs.obs-studio = {
+    enable = true;
+    package = (
+      pkgs.obs-studio.override {
+        cudaSupport = true;
+      }
+    );
+    enableVirtualCamera = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+      obs-vaapi
+      obs-gstreamer
+      obs-vkcapture
+    ];
+  };
 }

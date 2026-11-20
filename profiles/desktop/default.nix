@@ -9,12 +9,14 @@
     kdePackages.yakuake
     kdePackages.kdeconnect-kde
     bitwarden-desktop
+    qbittorrent
     flameshot
     # Audio
     amberol
     recordbox
     # Video
     vlc
+    kdePackages.krdc
     # Develop
     unstable.android-tools
   ];

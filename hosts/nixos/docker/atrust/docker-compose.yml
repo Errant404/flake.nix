@@ -1,0 +1,20 @@
+services:
+  atrust:
+    image: hagb/docker-atrust:latest
+    container_name: atrust
+    restart: unless-stopped
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      - net.ipv4.conf.default.route_localnet=1
+    ports:
+      - "127.0.0.1:10801:1080"   # socks 代理
+      - "127.0.0.1:8080:8080"    # noVNC 服务
+      - "127.0.0.1:54631:54631"  # aTrust 端口
+    environment:
+      - USE_NOVNC=1
+      - URLWIN=1
+    volumes:
+      - ./data:/root          # 持久化登录凭据与配置

@@ -47,6 +47,12 @@
             XDG_SESSION_TYPE = "x11";
           };
         };
+        "com.tencent.wemeet" = {
+          Context.unset-environment = [ "LD_PRELOAD" ];
+          Environment = {
+            __EGL_VENDOR_LIBRARY_FILENAMES = "/usr/lib/x86_64-linux-gnu/GL/default/share/glvnd/egl_vendor.d/50_mesa.json";
+          };
+        };
         "org.zotero.Zotero" = {
           Context.filesystems = [
             "!home"

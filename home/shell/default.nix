@@ -13,6 +13,7 @@
     };
     initExtra = ''
       export PATH="$HOME/.pixi/bin:$PATH"
+      export PIXI_TLS_ROOT_CERTS=native
 
       export GOPATH="$XDG_DATA_HOME/go"
       export GOMODCACHE="$XDG_CACHE_HOME/go/mod"

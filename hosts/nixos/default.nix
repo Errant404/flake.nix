@@ -3,9 +3,6 @@
   pkgs,
   ...
 }:
-let
-  STEAM_HOME = "/home/errant/.local/share/steam-home";
-in
 {
   imports = [
     ./hardware-configuration.nix
@@ -22,8 +19,8 @@ in
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.open = true;
-  hardware.nvidia-container-toolkit.enable = true;
-  virtualisation.docker.daemon.settings.features.cdi = true;
+  # hardware.nvidia-container-toolkit.enable = true;
+  # virtualisation.docker.daemon.settings.features.cdi = true;
   boot = {
     tmp.cleanOnBoot = true;
     loader = {
@@ -68,16 +65,20 @@ in
     ];
   };
   # https://github.com/ValveSoftware/Proton/issues/3835
-  fileSystems."/mnt/T7/SteamLibrary/steamapps/compatdata" = {
-    device = "${STEAM_HOME}/.local/share/Steam/steamapps/compatdata";
-    fsType = "none";
-    options = [
-      "bind"
-      "x-systemd.automount"
-      "nofail"
-    ];
-    depends = [ "/mnt/T7" ];
-  };
+  nixpkgs.overlays = [
+    (_: prev: {
+      steam = prev.steam.override {
+        extraPreBwrapCmds = ''
+          mkdir -p "$XDG_DATA_HOME/steam-home/.local/share/Steam/steamapps/compatdata"
+        '';
+        extraBwrapArgs = [
+          "--bind"
+          ''"$XDG_DATA_HOME/steam-home/.local/share/Steam/steamapps/compatdata"''
+          "/mnt/T7/SteamLibrary/steamapps/compatdata"
+        ];
+      };
+    })
+  ];
   # https://wiki.nixos.org/wiki/Swap
   zramSwap.enable = true;
   # https://wiki.nixos.org/wiki/Fingerprint_scanner
@@ -159,18 +160,17 @@ in
   programs.obs-studio = {
     enable = true;
     package = (
-      pkgs.obs-studio.override {
+      pkgs.unstable.obs-studio.override {
         cudaSupport = true;
       }
     );
     enableVirtualCamera = true;
-    plugins = with pkgs.obs-studio-plugins; [
+    plugins = with pkgs.unstable.obs-studio-plugins; [
       wlrobs
       obs-backgroundremoval
       obs-pipewire-audio-capture
-      obs-vaapi
-      obs-gstreamer
       obs-vkcapture
+      obs-bilibili-stream
     ];
   };
 }

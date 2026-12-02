@@ -3,19 +3,13 @@
 
   networking.networkmanager.enable = true;
 
+  xdg.directories.enable = true;
+
   environment.sessionVariables = rec {
-    XDG_CACHE_HOME = "$HOME/.cache";
-    XDG_CONFIG_HOME = "$HOME/.config";
-    XDG_DATA_HOME = "$HOME/.local/share";
-    XDG_STATE_HOME = "$HOME/.local/state";
     XDG_BIN_HOME = "$HOME/.local/bin";
     PATH = [
       "${XDG_BIN_HOME}"
     ];
-
-    CUDA_CACHE_PATH = "${XDG_CACHE_HOME}/nv";
-    GTK_RC_FILES = "${XDG_CONFIG_HOME}/gtk-1.0/gtkrc";
-    GTK2_RC_FILES = "${XDG_CONFIG_HOME}/gtk-2.0/gtkrc";
 
     NIXOS_OZONE_WL = 1;
     QT_IM_MODULES = "wayland;fcitx";
@@ -27,7 +21,10 @@
     bind
     iproute2
     inetutils
-    nexttrace
+    (writeShellScriptBin "nexttrace" ''
+      export GODEBUG="netdns=go''${GODEBUG:+,$GODEBUG}"
+      exec ${nexttrace}/bin/nexttrace "$@"
+    '')
     tcpdump
 
     _7zz
@@ -36,6 +33,7 @@
     wget
     ripgrep
     fd
+    jq
     git
     htop
     tealdeer

@@ -19,6 +19,7 @@ dns {
     }
     routing {
         request {
+            qtype(aaaa) -> reject # 傻逼电信不给 IPv6
             fallback: mihomo
         }
     }
@@ -40,6 +41,8 @@ routing {
         hysteria,
         mimic,
         nexttrace,
+        RealiTLScanner,
+        syncthing,
         qbittorrent
     ) -> must_direct
     dip(

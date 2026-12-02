@@ -4,10 +4,15 @@
   ...
 }:
 {
+  programs.home-manager.enable = true;
   home.username = "errant";
   home.homeDirectory = "/home/errant";
   home.stateVersion = "26.05";
-  programs.home-manager.enable = true;
+  home.sessionVariables = {
+    CUDA_CACHE_PATH = "${config.xdg.cacheHome}/nv";
+    GTK_RC_FILES = "${config.xdg.configHome}/gtk-1.0/gtkrc";
+    GTK2_RC_FILES = "${config.xdg.configHome}/gtk-2.0/gtkrc";
+  };
 
   imports = [
     ./shell
@@ -30,6 +35,11 @@
       "pip/pip.conf".text = ''
         [global]
         index-url = https://mirrors.pku.edu.cn/pypi/web/simple
+      '';
+      "uv/uv.toml".text = ''
+        [[index]]
+        url = "https://mirrors.pku.edu.cn/pypi/web/simple"
+        default = true
       '';
       "pixi/config.toml".text = ''
         [repodata-config]
@@ -61,6 +71,7 @@
     llm-agents.claude-code
     llm-agents.claude-agent-acp
     llm-agents.antigravity-cli
+    llm-agents.antigravity-hub
     llm-agents.paseo
     llm-agents.paseo-desktop
     (pkgs.buildFHSEnv {
@@ -72,6 +83,7 @@
   ];
 
   services.syncthing.enable = true;
+  systemd.user.services.syncthing.Service.Environment = [ "GODEBUG=netdns=go" ];
   services.ssh-agent.enable = true;
 
   systemd.user.services.dsh = {
